@@ -3,9 +3,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>House Pricing Prediction</title>
+
+    <title>Boston Housing Price Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 6px;
+            text-align: center;
+            color: #2e7d32;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to the House Pricing Prediction App</h1>
+
+<div class="container">
+
+    <h1>Boston Housing</h1>
+
+    <p class="description">
+        Enter the housing features to predict the house value.
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <!-- 1. CRIM -->
+        <div class="form-group">
+            <label for="CRIM">
+                Per Capita Crime Rate (CRIM)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="CRIM"
+                name="CRIM"
+                placeholder="Example: 0.00632"
+                required
+            >
+        </div>
+
+
+        <!-- 2. ZN -->
+        <div class="form-group">
+            <label for="ZN">
+                Residential Land Zoned (ZN)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="ZN"
+                name="ZN"
+                placeholder="Example: 18"
+                required
+            >
+        </div>
+
+
+        <!-- 3. INDUS -->
+        <div class="form-group">
+            <label for="INDUS">
+                Non-Retail Business Acres (INDUS)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="INDUS"
+                name="INDUS"
+                placeholder="Example: 2.31"
+                required
+            >
+        </div>
+
+
+        <!-- 4. CHAS -->
+        <div class="form-group">
+            <label for="CHAS">
+                Charles River Dummy Variable (CHAS)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="CHAS"
+                name="CHAS"
+                placeholder="Example: 0"
+                required
+            >
+        </div>
+
+
+        <!-- 5. NOX -->
+        <div class="form-group">
+            <label for="NOX">
+                Nitric Oxide Concentration (NOX)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="NOX"
+                name="NOX"
+                placeholder="Example: 0.538"
+                required
+            >
+        </div>
+
+
+        <!-- 6. RM -->
+        <div class="form-group">
+            <label for="RM">
+                Average Number of Rooms (RM)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="RM"
+                name="RM"
+                placeholder="Example: 6.575"
+                required
+            >
+        </div>
+
+
+        <!-- 7. AGE -->
+        <div class="form-group">
+            <label for="AGE">
+                Proportion of Older Houses (AGE)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="AGE"
+                name="AGE"
+                placeholder="Example: 65.2"
+                required
+            >
+        </div>
+
+
+        <!-- 8. DIS -->
+        <div class="form-group">
+            <label for="DIS">
+                Distance to Employment Centers (DIS)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="DIS"
+                name="DIS"
+                placeholder="Example: 4.09"
+                required
+            >
+        </div>
+
+
+        <!-- 9. RAD -->
+        <div class="form-group">
+            <label for="RAD">
+                Accessibility to Highways (RAD)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="RAD"
+                name="RAD"
+                placeholder="Example: 1"
+                required
+            >
+        </div>
+
+
+        <!-- 10. TAX -->
+        <div class="form-group">
+            <label for="TAX">
+                Property Tax Rate (TAX)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="TAX"
+                name="TAX"
+                placeholder="Example: 296"
+                required
+            >
+        </div>
+
+
+        <!-- 11. PTRATIO -->
+        <div class="form-group">
+            <label for="PTRATIO">
+                Pupil-Teacher Ratio (PTRATIO)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="PTRATIO"
+                name="PTRATIO"
+                placeholder="Example: 15.3"
+                required
+            >
+        </div>
+
+
+        <!-- 12. B -->
+        <div class="form-group">
+            <label for="B">
+                B (Black Population Index)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="B"
+                name="B"
+                placeholder="Example: 396.9"
+                required
+            >
+        </div>
+
+
+        <!-- 13. LSTAT -->
+        <div class="form-group">
+            <label for="LSTAT">
+                Lower Status Population (%) (LSTAT)
+            </label>
+
+            <input
+                type="number"
+                step="any"
+                id="LSTAT"
+                name="LSTAT"
+                placeholder="Example: 4.98"
+                required
+            >
+        </div>
+
+
+        <button type="submit">
+            Predict House Price
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+</div>
+
 </body>
 </html>
